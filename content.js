@@ -67,6 +67,22 @@ function getXPath(element) {
   }
 }
 
+function shouldSkipElement(element) {
+  if (!element || !element.tagName) return true;
+  
+  const tagName = element.tagName.toLowerCase();
+  const skipTags = ['script', 'style', 'noscript', 'iframe', 'svg', 'path'];
+  
+  if (skipTags.includes(tagName)) return true;
+  
+  if (element.getAttribute('aria-hidden') === 'true') return true;
+  
+  const style = window.getComputedStyle(element);
+  if (style.display === 'none' || style.visibility === 'hidden') return true;
+  
+  return false;
+}
+
 function analyzeNewContent(mutations) {
   if (!isMonitoring) return;
   
@@ -76,10 +92,13 @@ function analyzeNewContent(mutations) {
     mutation.addedNodes.forEach(node => {
       if (node.nodeType === Node.ELEMENT_NODE && !processedElements.has(node)) {
         processedElements.add(node);
+        
+        if (shouldSkipElement(node)) return;
+        
         const textNodes = extractTextContent(node);
         
         textNodes.forEach(({text, element}) => {
-          if (text && text.length > 15) {
+          if (text && text.length > 10 && !shouldSkipElement(element)) {
             const context = captureElementContext(element);
             if (context) {
               newTexts.push({
@@ -111,35 +130,40 @@ function analyzeNewContent(mutations) {
 function scanExistingContent() {
   if (!isMonitoring) return;
   
-  const contentSelectors = [
-    'p', 'div[class*="comment"]', 'div[class*="post"]', 
-    'div[class*="message"]', 'span[class*="text"]',
-    'article', 'section', '[role="article"]',
-    'div[class*="tweet"]', 'div[class*="chat"]'
-  ];
+  console.log('🔍 Scanning all text content on the page...');
   
-  const elements = document.querySelectorAll(contentSelectors.join(', '));
+  const allElements = document.body.querySelectorAll('*');
   const textData = [];
+  let scannedCount = 0;
   
-  elements.forEach(element => {
-    if (!processedElements.has(element)) {
+  allElements.forEach(element => {
+    if (!processedElements.has(element) && !shouldSkipElement(element)) {
       processedElements.add(element);
-      const text = element.innerText?.trim();
       
-      if (text && text.length > 15) {
-        const context = captureElementContext(element);
-        if (context) {
-          textData.push({
-            text: text,
-            context: context
-          });
+      const textContent = element.childNodes;
+      textContent.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent.trim();
+          
+          if (text && text.length > 10) {
+            scannedCount++;
+            const context = captureElementContext(element);
+            if (context) {
+              textData.push({
+                text: text,
+                context: context
+              });
+            }
+          }
         }
-      }
+      });
     }
   });
   
+  console.log(`📊 Scanned ${scannedCount} text nodes from ${allElements.length} elements`);
+  
   if (textData.length > 0) {
-    console.log(`🔍 Found ${textData.length} existing text element(s) to analyze`);
+    console.log(`🔍 Found ${textData.length} text element(s) to analyze`);
     chrome.runtime.sendMessage({
       type: 'ANALYZE_TEXT',
       data: textData
@@ -155,11 +179,60 @@ function scanExistingContent() {
   }
 }
 
+function scanShadowRoots(rootElement = document.body) {
+  const elementsWithShadow = rootElement.querySelectorAll('*');
+  elementsWithShadow.forEach(element => {
+    if (element.shadowRoot) {
+      console.log('🔦 Found shadow DOM, scanning...');
+      scanExistingContentInRoot(element.shadowRoot);
+      scanShadowRoots(element.shadowRoot);
+    }
+  });
+}
+
+function scanExistingContentInRoot(root) {
+  const allElements = root.querySelectorAll('*');
+  const textData = [];
+  
+  allElements.forEach(element => {
+    if (!processedElements.has(element) && !shouldSkipElement(element)) {
+      processedElements.add(element);
+      
+      const textContent = element.childNodes;
+      textContent.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent.trim();
+          
+          if (text && text.length > 10) {
+            const context = captureElementContext(element);
+            if (context) {
+              textData.push({
+                text: text,
+                context: context
+              });
+            }
+          }
+        }
+      });
+    }
+  });
+  
+  if (textData.length > 0) {
+    console.log(`🔍 Found ${textData.length} text element(s) in shadow DOM`);
+    chrome.runtime.sendMessage({
+      type: 'ANALYZE_TEXT',
+      data: textData
+    });
+  }
+}
+
 function startMonitoring() {
   console.log('🛡️ Digital AI Safety Assistant: Monitoring started on', window.location.href);
   isMonitoring = true;
   
   scanExistingContent();
+  
+  scanShadowRoots();
   
   observer = new MutationObserver(analyzeNewContent);
   observer.observe(document.body, {
@@ -167,7 +240,13 @@ function startMonitoring() {
     subtree: true
   });
   
-  console.log('✅ Content monitoring active - scanning for text content...');
+  setInterval(() => {
+    if (isMonitoring) {
+      scanShadowRoots();
+    }
+  }, 5000);
+  
+  console.log('✅ Content monitoring active - scanning ALL text content on the page...');
 }
 
 function stopMonitoring() {
