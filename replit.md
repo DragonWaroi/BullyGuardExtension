@@ -1,4 +1,4 @@
-# Digital AI Safety Assistant - Chrome Extension
+# Cyber Shield - Chrome Extension
 
 ## Project Overview
 A Chrome extension for real-time cyberbullying detection across websites using AI-powered analysis. The extension monitors web content, identifies harmful behavior, and provides evidence capture and user confirmation interfaces.

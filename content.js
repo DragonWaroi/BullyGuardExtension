@@ -227,7 +227,7 @@ function scanExistingContentInRoot(root) {
 }
 
 function startMonitoring() {
-  console.log('🛡️ Digital AI Safety Assistant: Monitoring started on', window.location.href);
+  console.log('🛡️ Cyber Shield: Monitoring started on', window.location.href);
   isMonitoring = true;
   
   scanExistingContent();
@@ -250,7 +250,7 @@ function startMonitoring() {
 }
 
 function stopMonitoring() {
-  console.log('Digital AI Safety Assistant: Monitoring stopped');
+  console.log('Cyber Shield: Monitoring stopped');
   isMonitoring = false;
   if (observer) {
     observer.disconnect();

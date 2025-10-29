@@ -19,12 +19,12 @@ async function saveIncidents(incidents) {
 }
 
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('Digital AI Safety Assistant installed');
+  console.log('Cyber Shield installed');
   
   chrome.notifications.create({
     type: 'basic',
     iconUrl: 'icons/icon128.png',
-    title: 'Digital AI Safety Assistant',
+    title: 'Cyber Shield',
     message: 'Extension activated. Your online safety is being monitored.'
   });
 });

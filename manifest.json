@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Digital AI Safety Assistant",
+  "name": "Cyber Shield",
   "version": "1.0.0",
   "description": "AI-powered cyberbullying detection Chrome extension that monitors websites and alerts users of potential harmful content",
   "permissions": [

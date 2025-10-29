@@ -1,4 +1,4 @@
-# 🛡️ Digital AI Safety Assistant
+# 🛡️ Cyber Shield
 
 ## Cyberbullying Detection Chrome Extension
 

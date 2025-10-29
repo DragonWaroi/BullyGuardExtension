@@ -23,7 +23,7 @@ This is already stored securely in the Replit environment!
 ### **Step 1: Reload the Extension**
 The code has been updated to use Groq:
 1. Go to `chrome://extensions/`
-2. Find "Digital AI Safety Assistant"
+2. Find "Cyber Shield"
 3. Click the **🔄 Reload** button
 
 ### **Step 2: Enter Your Groq API Key**
@@ -35,7 +35,7 @@ The code has been updated to use Groq:
 ### **Step 3: Test It!**
 1. Visit: http://localhost:5000/test-page.html
 2. Open browser console (F12)
-3. You should see: "🛡️ Digital AI Safety Assistant: Monitoring started"
+3. You should see: "🛡️ Cyber Shield: Monitoring started"
 4. Wait 5-10 seconds
 
 ### **Step 4: Check Detection**

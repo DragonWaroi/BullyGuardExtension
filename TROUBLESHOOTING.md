@@ -24,7 +24,7 @@ Look for any error messages in red.
 Open the browser console on the test page (F12) and look for these messages:
 
 **Expected logs:**
-- `Digital AI Safety Assistant: Monitoring started` - Content script is running
+- `Cyber Shield: Monitoring started` - Content script is running
 - Messages about text being analyzed
 - Any API errors
 
@@ -51,7 +51,7 @@ Open the browser console on the test page (F12) and look for these messages:
 
 1. Visit the test page: http://localhost:5000/test-page.html
 2. Open browser console (F12)
-3. Look for the message: `Digital AI Safety Assistant: Monitoring started`
+3. Look for the message: `Cyber Shield: Monitoring started`
 4. Click the **"➕ Add More Test Content"** button multiple times
 5. Wait 2-3 seconds after clicking
 6. Check the extension popup for new detections

@@ -6,7 +6,7 @@
 Since I just added debugging logs, you need to reload the extension:
 
 1. Go to `chrome://extensions/`
-2. Find "Digital AI Safety Assistant"
+2. Find "Cyber Shield"
 3. Click the **🔄 Reload** button
 4. This loads the updated code with debugging
 
@@ -19,7 +19,7 @@ Since I just added debugging logs, you need to reload the extension:
 
 You should see:
 ```
-🛡️ Digital AI Safety Assistant: Monitoring started on http://localhost:5000/test-page.html
+🛡️ Cyber Shield: Monitoring started on http://localhost:5000/test-page.html
 ✅ Content monitoring active - scanning for text content...
 🔍 Found X existing text element(s) to analyze
 ✅ Existing content sent for analysis
@@ -36,7 +36,7 @@ You should see:
 ### STEP 4: Check Background Worker
 
 1. Go to `chrome://extensions/`
-2. Find "Digital AI Safety Assistant"  
+2. Find "Cyber Shield"  
 3. Click the blue **"service worker"** link
 4. A console window will open
 
