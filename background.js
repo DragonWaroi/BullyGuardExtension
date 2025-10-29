@@ -71,11 +71,13 @@ async function handleTextAnalysis(textData, tab) {
   const state = await loadState();
   
   if (!state.apiKey) {
-    console.log('API key not set');
+    console.warn('⚠️ API key not set - cannot analyze text. Please set your API key in the extension popup.');
     return;
   }
   
+  console.log(`📥 Received ${textData.length} text(s) to analyze from ${tab?.url || 'unknown'}`);
   detectionQueue.push(...textData.map(item => ({ ...item, tab, apiKey: state.apiKey })));
+  console.log(`📊 Queue length: ${detectionQueue.length}`);
   
   if (!isProcessing) {
     processQueue();
@@ -101,6 +103,8 @@ async function processQueue() {
 
 async function analyzeText(text, context, tab, apiKey) {
   try {
+    console.log(`🔍 Analyzing text from ${tab?.url || context.url}: "${text.substring(0, 50)}..."`);
+    
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -125,7 +129,8 @@ async function analyzeText(text, context, tab, apiKey) {
     });
     
     if (!response.ok) {
-      console.error('API error:', response.status);
+      const errorText = await response.text();
+      console.error('❌ OpenAI API error:', response.status, errorText);
       return;
     }
     
@@ -146,6 +151,8 @@ async function analyzeText(text, context, tab, apiKey) {
     }
     
     if (analysis.isBullying) {
+      console.log(`🚨 Cyberbullying detected! Severity: ${analysis.severity}, Category: ${analysis.category}`);
+      
       const incident = {
         id: Date.now() + '-' + Math.random().toString(36).substr(2, 9),
         text: text,
@@ -168,6 +175,7 @@ async function analyzeText(text, context, tab, apiKey) {
       }
       
       await saveIncidents(incidents);
+      console.log(`💾 Saved incident. Total incidents: ${incidents.length}`);
       
       showNotification(incident);
       
@@ -175,10 +183,12 @@ async function analyzeText(text, context, tab, apiKey) {
         type: 'NEW_INCIDENT',
         incident: incident
       }).catch(() => {});
+    } else {
+      console.log(`✅ Text analyzed - No cyberbullying detected`);
     }
     
   } catch (error) {
-    console.error('Error analyzing text:', error);
+    console.error('❌ Error analyzing text:', error);
   }
 }
 

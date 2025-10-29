@@ -94,9 +94,16 @@ function analyzeNewContent(mutations) {
   });
   
   if (newTexts.length > 0) {
+    console.log(`📝 Sending ${newTexts.length} text(s) for analysis`);
     chrome.runtime.sendMessage({
       type: 'ANALYZE_TEXT',
       data: newTexts
+    }, (response) => {
+      if (chrome.runtime.lastError) {
+        console.error('❌ Error sending to background:', chrome.runtime.lastError);
+      } else {
+        console.log('✅ Texts sent for analysis');
+      }
     });
   }
 }
@@ -132,15 +139,24 @@ function scanExistingContent() {
   });
   
   if (textData.length > 0) {
+    console.log(`🔍 Found ${textData.length} existing text element(s) to analyze`);
     chrome.runtime.sendMessage({
       type: 'ANALYZE_TEXT',
       data: textData
+    }, (response) => {
+      if (chrome.runtime.lastError) {
+        console.error('❌ Error sending to background:', chrome.runtime.lastError);
+      } else {
+        console.log('✅ Existing content sent for analysis');
+      }
     });
+  } else {
+    console.log('ℹ️ No text content found on this page yet');
   }
 }
 
 function startMonitoring() {
-  console.log('Digital AI Safety Assistant: Monitoring started');
+  console.log('🛡️ Digital AI Safety Assistant: Monitoring started on', window.location.href);
   isMonitoring = true;
   
   scanExistingContent();
@@ -150,6 +166,8 @@ function startMonitoring() {
     childList: true,
     subtree: true
   });
+  
+  console.log('✅ Content monitoring active - scanning for text content...');
 }
 
 function stopMonitoring() {
