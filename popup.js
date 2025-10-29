@@ -9,12 +9,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('backToMain').addEventListener('click', showMain);
   document.getElementById('updateApiKey').addEventListener('click', updateApiKey);
   
+  document.getElementById('incidentsContainer').addEventListener('click', handleIncidentAction);
+  
   chrome.runtime.onMessage.addListener((request) => {
     if (request.type === 'NEW_INCIDENT') {
       loadIncidents();
     }
   });
 });
+
+function handleIncidentAction(event) {
+  const target = event.target;
+  const incidentId = target.dataset.incidentId;
+  
+  if (!incidentId) return;
+  
+  if (target.classList.contains('btn-confirm')) {
+    confirmIncident(incidentId, true);
+  } else if (target.classList.contains('btn-reject')) {
+    confirmIncident(incidentId, false);
+  } else if (target.classList.contains('btn-screenshot')) {
+    captureScreenshot(incidentId);
+  } else if (target.classList.contains('btn-view-screenshot')) {
+    viewScreenshot(incidentId);
+  }
+}
 
 async function checkApiKey() {
   chrome.runtime.sendMessage({ type: 'GET_API_KEY' }, (response) => {
@@ -150,13 +169,13 @@ function renderIncidents() {
           </div>
         ` : `
           <div class="incident-actions">
-            <button class="btn-small btn-confirm" onclick="confirmIncident('${incident.id}', true)">
+            <button class="btn-small btn-confirm" data-incident-id="${incident.id}">
               ✅ Confirm
             </button>
-            <button class="btn-small btn-reject" onclick="confirmIncident('${incident.id}', false)">
+            <button class="btn-small btn-reject" data-incident-id="${incident.id}">
               ❌ Reject
             </button>
-            <button class="btn-small btn-screenshot" onclick="captureScreenshot('${incident.id}')">
+            <button class="btn-small btn-screenshot" data-incident-id="${incident.id}">
               📸 Screenshot
             </button>
           </div>
@@ -164,7 +183,7 @@ function renderIncidents() {
         
         ${incident.screenshot ? `
           <div style="margin-top: 10px;">
-            <button class="btn-small" onclick="viewScreenshot('${incident.id}')" style="background: #6366f1; color: white;">
+            <button class="btn-small btn-view-screenshot" data-incident-id="${incident.id}" style="background: #6366f1; color: white;">
               🖼️ View Screenshot
             </button>
           </div>
@@ -231,7 +250,3 @@ function getTimeAgo(timestamp) {
   if (diffHours < 24) return `${diffHours}h ago`;
   return `${diffDays}d ago`;
 }
-
-window.confirmIncident = confirmIncident;
-window.captureScreenshot = captureScreenshot;
-window.viewScreenshot = viewScreenshot;
