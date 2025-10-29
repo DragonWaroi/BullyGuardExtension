@@ -5,7 +5,7 @@
 ### Why we switched to Groq:
 - ✅ **FREE** - No credit card required
 - ✅ **FAST** - 3-10x faster than OpenAI (perfect for real-time detection)
-- ✅ **POWERFUL** - Uses LLaMA 3.1 70B model
+- ✅ **POWERFUL** - Uses LLaMA 3.3 70B model
 - ✅ **GENEROUS LIMITS** - Way more requests on free tier
 
 ---
@@ -61,7 +61,7 @@ The code has been updated to use Groq:
 
 **New (Groq):**
 - API endpoint: `api.groq.com`
-- Model: `llama-3.1-70b-versatile`
+- Model: `llama-3.3-70b-versatile`
 - Key format: `gsk_...`
 - FREE tier, no card needed
 - Lightning fast! ⚡
@@ -71,7 +71,7 @@ The code has been updated to use Groq:
 ## 💡 Why It Will Work Better Now
 
 1. **Faster Responses** - Groq responds in milliseconds
-2. **Better Detection** - LLaMA 3.1 70B is excellent at understanding context
+2. **Better Detection** - LLaMA 3.3 70B is excellent at understanding context
 3. **More Requests** - Free tier allows many more API calls
 4. **Improved Prompt** - Updated to be more sensitive to bullying
 
