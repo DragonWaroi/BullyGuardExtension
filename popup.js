@@ -59,8 +59,8 @@ function saveApiKey() {
     return;
   }
   
-  if (!apiKey.startsWith('sk-')) {
-    alert('Invalid API key format. OpenAI API keys start with "sk-"');
+  if (!apiKey.startsWith('gsk_')) {
+    alert('Invalid API key format. Groq API keys start with "gsk_"');
     return;
   }
   
@@ -78,8 +78,8 @@ function saveApiKey() {
 function updateApiKey() {
   const apiKey = document.getElementById('settingsApiKey').value.trim();
   
-  if (!apiKey || !apiKey.startsWith('sk-')) {
-    alert('Invalid API key format');
+  if (!apiKey || !apiKey.startsWith('gsk_')) {
+    alert('Invalid API key format. Groq API keys start with "gsk_"');
     return;
   }
   

@@ -12,7 +12,7 @@ An AI-powered Chrome extension that detects cyberbullying in real-time across we
    - Works across all websites including Twitter, Facebook, Instagram, Reddit, and more
 
 2. **AI-Powered Detection**
-   - Uses OpenAI GPT-4 for intelligent cyberbullying analysis
+   - Uses Groq's LLaMA 3.1 70B for lightning-fast intelligent cyberbullying analysis
    - Identifies harassment, hate speech, threats, and toxic behavior
    - Categorizes incidents by severity (Low, Medium, High)
    - Provides context and reasoning for each detection
@@ -56,20 +56,26 @@ An AI-powered Chrome extension that detects cyberbullying in real-time across we
 5. Select the folder containing the extension files
 6. The extension will now appear in your extensions list
 
-#### Step 3: Set Up OpenAI API Key
+#### Step 3: Set Up Groq API Key
 1. Click the extension icon in your Chrome toolbar
-2. Enter your OpenAI API key in the setup screen
+2. Enter your Groq API key in the setup screen (starts with `gsk_`)
 3. Click "Save API Key"
 4. The extension will now be active and monitoring
 
-### 🔑 Getting an OpenAI API Key
+### 🔑 Getting a Groq API Key
 
-1. Visit [OpenAI Platform](https://platform.openai.com/)
-2. Sign up or log in to your account
+1. Visit [Groq Console](https://console.groq.com)
+2. Sign up for a free account (no credit card required!)
 3. Navigate to API Keys section
 4. Create a new API key
-5. Copy the key (starts with `sk-`)
+5. Copy the key (starts with `gsk_`)
 6. Paste it into the extension setup
+
+**Why Groq?**
+- ✅ **Free tier** with generous limits
+- ✅ **Lightning fast** responses (3-10x faster than OpenAI)
+- ✅ **No credit card** required
+- ✅ Perfect for real-time detection
 
 **Note:** The API key is stored locally in your browser and never shared.
 
@@ -111,7 +117,7 @@ An AI-powered Chrome extension that detects cyberbullying in real-time across we
 
 **Built With:**
 - Chrome Extension Manifest V3
-- OpenAI GPT-4o-mini API
+- Groq API with LLaMA 3.1 70B model
 - JavaScript (ES6+)
 - Chrome APIs (Storage, Notifications, Tabs, Scripting)
 

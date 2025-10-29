@@ -105,14 +105,14 @@ async function analyzeText(text, context, tab, apiKey) {
   try {
     console.log(`🔍 Analyzing text from ${tab?.url || context.url}: "${text.substring(0, 50)}..."`);
     
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
+        model: 'llama-3.1-70b-versatile',
         messages: [
           {
             role: 'system',
