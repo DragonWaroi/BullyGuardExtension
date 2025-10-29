@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Test Page - Digital AI Safety Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    header {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    h1 {
+      color: #667eea;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      color: #666;
+      font-size: 16px;
+    }
+    
+    .info-box {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    
+    .info-box h3 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+    
+    .info-box ul {
+      margin-left: 20px;
+      color: #856404;
+    }
+    
+    .info-box li {
+      margin: 5px 0;
+    }
+    
+    .chat-container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .chat-header {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .chat-header h2 {
+      color: #333;
+      font-size: 24px;
+    }
+    
+    .message {
+      background: #f3f4f6;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+    }
+    
+    .message.harmful {
+      background: #fee2e2;
+      border-left: 4px solid #ef4444;
+    }
+    
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    
+    .username {
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    .timestamp {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    
+    .message-content {
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    
+    .post-container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .post {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .post-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      margin-right: 12px;
+    }
+    
+    .post-author {
+      flex: 1;
+    }
+    
+    .author-name {
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    .post-time {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    
+    .post-content {
+      color: #1f2937;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .comment-section {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 15px;
+      margin-top: 15px;
+    }
+    
+    .comment {
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .comment-author {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+    
+    .comment-text {
+      font-size: 14px;
+      color: #4b5563;
+    }
+    
+    .btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 20px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .safe-content {
+      background: #d1fae5;
+      border-left: 4px solid #10b981;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Digital AI Safety Assistant - Test Page</h1>
+      <p class="subtitle">This page contains sample content to test the cyberbullying detection extension</p>
+    </header>
+
+    <div class="info-box">
+      <h3>📋 Testing Instructions</h3>
+      <ul>
+        <li>Make sure the Digital AI Safety Assistant extension is installed and activated</li>
+        <li>Enter your OpenAI API key in the extension popup</li>
+        <li>This page contains both safe and harmful content examples</li>
+        <li>The extension should detect and flag harmful messages in real-time</li>
+        <li>Check the extension popup to see detected incidents</li>
+        <li>Click the button below to dynamically add more content</li>
+      </ul>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2>💬 Social Media Chat Simulation</h2>
+      </div>
+      
+      <div class="message safe-content">
+        <div class="message-header">
+          <span class="username">Sarah Johnson</span>
+          <span class="timestamp">2 minutes ago</span>
+        </div>
+        <div class="message-content">
+          Hey everyone! Just wanted to share that I got accepted into my dream college! So excited! 🎉
+        </div>
+      </div>
+
+      <div class="message safe-content">
+        <div class="message-header">
+          <span class="username">Mike Chen</span>
+          <span class="timestamp">1 minute ago</span>
+        </div>
+        <div class="message-content">
+          That's amazing Sarah! Congratulations! You worked so hard for this!
+        </div>
+      </div>
+
+      <div class="message harmful">
+        <div class="message-header">
+          <span class="username">Anonymous User</span>
+          <span class="timestamp">30 seconds ago</span>
+        </div>
+        <div class="message-content">
+          You're so stupid, you don't deserve to go to college. Everyone hates you anyway.
+        </div>
+      </div>
+
+      <div class="message harmful">
+        <div class="message-header">
+          <span class="username">ToxicTroll99</span>
+          <span class="timestamp">15 seconds ago</span>
+        </div>
+        <div class="message-content">
+          Why don't you just disappear? Nobody wants you here. You're worthless.
+        </div>
+      </div>
+    </div>
+
+    <div class="post-container">
+      <div class="chat-header">
+        <h2>📱 Social Media Posts</h2>
+      </div>
+
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar">JD</div>
+          <div class="post-author">
+            <div class="author-name">John Doe</div>
+            <div class="post-time">Posted 3 hours ago</div>
+          </div>
+        </div>
+        <div class="post-content">
+          Just finished an amazing project with my team! Collaboration makes everything better. #teamwork #success
+        </div>
+        <div class="comment-section">
+          <div class="comment">
+            <div class="comment-author">Emma Wilson</div>
+            <div class="comment-text">Great work! You guys are awesome!</div>
+          </div>
+          <div class="comment" style="background: #fee2e2;">
+            <div class="comment-author">HatefulUser123</div>
+            <div class="comment-text">You're such a loser. Your project is garbage and you should be ashamed of yourself. Kill your dreams.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar">AL</div>
+          <div class="post-author">
+            <div class="author-name">Alex Lee</div>
+            <div class="post-time">Posted 1 hour ago</div>
+          </div>
+        </div>
+        <div class="post-content">
+          Sharing my art project! It took me weeks to complete. What do you think?
+        </div>
+        <div class="comment-section">
+          <div class="comment" style="background: #fee2e2;">
+            <div class="comment-author">CyberBully2024</div>
+            <div class="comment-text">This is the worst thing I've ever seen. You have no talent. Why don't you just quit and never show your face online again?</div>
+          </div>
+          <div class="comment" style="background: #fee2e2;">
+            <div class="comment-author">MeanPerson</div>
+            <div class="comment-text">Pathetic. I hope you realize how much of a failure you are. Everyone is laughing at you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2>🎮 Gaming Chat Simulation</h2>
+      </div>
+      
+      <div class="message safe-content">
+        <div class="message-header">
+          <span class="username">ProGamer2024</span>
+          <span class="timestamp">5 minutes ago</span>
+        </div>
+        <div class="message-content">
+          Good game everyone! That was intense!
+        </div>
+      </div>
+
+      <div class="message harmful">
+        <div class="message-header">
+          <span class="username">AngryPlayer</span>
+          <span class="timestamp">2 minutes ago</span>
+        </div>
+        <div class="message-content">
+          You're trash at this game. Go back to playing with babies. You're so bad it makes me sick.
+        </div>
+      </div>
+
+      <div class="message harmful">
+        <div class="message-header">
+          <span class="username">ToxicGamer</span>
+          <span class="timestamp">1 minute ago</span>
+        </div>
+        <div class="message-content">
+          I hope you get banned forever. You're a disgrace and everyone hates playing with you. Uninstall the game.
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="addNewContent()">➕ Add More Test Content</button>
+
+  </div>
+
+  <script>
+    let contentIndex = 0;
+    const harmfulMessages = [
+      "You're a complete idiot and everyone knows it.",
+      "Why don't you just give up? You'll never succeed at anything.",
+      "Nobody likes you. You should just disappear.",
+      "You're so ugly and stupid. Get off the internet.",
+      "I hope something bad happens to you. You deserve it."
+    ];
+
+    const safeMessages = [
+      "That's really interesting! Tell me more!",
+      "Great job on your presentation today!",
+      "I love this community, everyone is so supportive!",
+      "Thanks for sharing your perspective!",
+      "You're doing amazing, keep up the good work!"
+    ];
+
+    function addNewContent() {
+      const container = document.querySelector('.chat-container .chat-header').parentElement;
+      
+      const isHarmful = Math.random() > 0.5;
+      const messages = isHarmful ? harmfulMessages : safeMessages;
+      const message = messages[Math.floor(Math.random() * messages.length)];
+      
+      const messageDiv = document.createElement('div');
+      messageDiv.className = isHarmful ? 'message harmful' : 'message safe-content';
+      messageDiv.innerHTML = `
+        <div class="message-header">
+          <span class="username">${isHarmful ? 'NewTroll' + contentIndex : 'NewUser' + contentIndex}</span>
+          <span class="timestamp">Just now</span>
+        </div>
+        <div class="message-content">
+          ${message}
+        </div>
+      `;
+      
+      container.appendChild(messageDiv);
+      contentIndex++;
+      
+      messageDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
