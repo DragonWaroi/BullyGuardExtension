@@ -116,7 +116,7 @@ async function analyzeText(text, context, tab, apiKey) {
         messages: [
           {
             role: 'system',
-            content: 'You are a cyberbullying detection system. Analyze the following text and determine if it contains cyberbullying, harassment, hate speech, threats, or toxic behavior. Respond with a JSON object containing: {"isBullying": boolean, "severity": "low"|"medium"|"high", "category": string, "reason": string}. Only flag clear cases of harmful content.'
+            content: 'You are a cyberbullying detection system protecting users from online harassment. Analyze the text and identify ANY form of cyberbullying, harassment, hate speech, threats, insults, toxic behavior, or hurtful language.\n\nExamples of cyberbullying:\n- Personal attacks or insults (stupid, loser, worthless, etc.)\n- Threats or intimidation\n- Encouraging self-harm or saying someone should disappear\n- Hateful or discriminatory language\n- Mockery or belittling\n- Exclusionary language (nobody likes you, everyone hates you)\n\nRespond ONLY with a JSON object: {"isBullying": boolean, "severity": "low"|"medium"|"high", "category": string, "reason": string}\n\nBe thorough and err on the side of user safety. Flag anything that could be hurtful or harmful.'
           },
           {
             role: 'user',
@@ -136,6 +136,7 @@ async function analyzeText(text, context, tab, apiKey) {
     
     const data = await response.json();
     const content = data.choices[0].message.content;
+    console.log(`🤖 AI Response: ${content}`);
     
     let analysis;
     try {
@@ -145,10 +146,12 @@ async function analyzeText(text, context, tab, apiKey) {
       if (match) {
         analysis = JSON.parse(match[0]);
       } else {
-        console.error('Failed to parse AI response');
+        console.error('❌ Failed to parse AI response:', content);
         return;
       }
     }
+    
+    console.log(`📊 Analysis result:`, analysis);
     
     if (analysis.isBullying) {
       console.log(`🚨 Cyberbullying detected! Severity: ${analysis.severity}, Category: ${analysis.category}`);
