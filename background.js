@@ -1,19 +1,25 @@
-let apiKey = '';
 let detectionQueue = [];
 let isProcessing = false;
-let detectedIncidents = [];
+
+async function loadState() {
+  return new Promise((resolve) => {
+    chrome.storage.local.get(['apiKey', 'incidents'], (result) => {
+      resolve({
+        apiKey: result.apiKey || '',
+        incidents: result.incidents || []
+      });
+    });
+  });
+}
+
+async function saveIncidents(incidents) {
+  return new Promise((resolve) => {
+    chrome.storage.local.set({ incidents: incidents }, resolve);
+  });
+}
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('Digital AI Safety Assistant installed');
-  
-  chrome.storage.local.get(['apiKey', 'incidents'], (result) => {
-    if (result.apiKey) {
-      apiKey = result.apiKey;
-    }
-    if (result.incidents) {
-      detectedIncidents = result.incidents;
-    }
-  });
   
   chrome.notifications.create({
     type: 'basic',
@@ -25,24 +31,35 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === 'ANALYZE_TEXT') {
-    handleTextAnalysis(request.data, sender.tab);
-    sendResponse({ success: true });
+    handleTextAnalysis(request.data, sender.tab).then(() => {
+      sendResponse({ success: true });
+    });
+    return true;
   } else if (request.type === 'GET_INCIDENTS') {
-    sendResponse({ incidents: detectedIncidents });
+    loadState().then(state => {
+      sendResponse({ incidents: state.incidents });
+    });
+    return true;
   } else if (request.type === 'SAVE_API_KEY') {
-    apiKey = request.apiKey;
-    chrome.storage.local.set({ apiKey: apiKey }, () => {
+    chrome.storage.local.set({ apiKey: request.apiKey }, () => {
       sendResponse({ success: true });
     });
     return true;
   } else if (request.type === 'GET_API_KEY') {
-    sendResponse({ apiKey: apiKey });
+    loadState().then(state => {
+      sendResponse({ apiKey: state.apiKey });
+    });
+    return true;
   } else if (request.type === 'CONFIRM_INCIDENT') {
-    confirmIncident(request.incidentId, request.confirmed);
-    sendResponse({ success: true });
+    confirmIncident(request.incidentId, request.confirmed).then(() => {
+      sendResponse({ success: true });
+    });
+    return true;
   } else if (request.type === 'DELETE_INCIDENT') {
-    deleteIncident(request.incidentId);
-    sendResponse({ success: true });
+    deleteIncident(request.incidentId).then(() => {
+      sendResponse({ success: true });
+    });
+    return true;
   } else if (request.type === 'CAPTURE_SCREENSHOT') {
     captureScreenshot(request.incidentId, sendResponse);
     return true;
@@ -51,12 +68,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 async function handleTextAnalysis(textData, tab) {
-  if (!apiKey) {
+  const state = await loadState();
+  
+  if (!state.apiKey) {
     console.log('API key not set');
     return;
   }
   
-  detectionQueue.push(...textData.map(item => ({ ...item, tab })));
+  detectionQueue.push(...textData.map(item => ({ ...item, tab, apiKey: state.apiKey })));
   
   if (!isProcessing) {
     processQueue();
@@ -73,14 +92,14 @@ async function processQueue() {
   const batch = detectionQueue.splice(0, 5);
   
   for (const item of batch) {
-    await analyzeText(item.text, item.context, item.tab);
+    await analyzeText(item.text, item.context, item.tab, item.apiKey);
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
   
   processQueue();
 }
 
-async function analyzeText(text, context, tab) {
+async function analyzeText(text, context, tab, apiKey) {
   try {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -140,13 +159,15 @@ async function analyzeText(text, context, tab) {
         screenshot: null
       };
       
-      detectedIncidents.unshift(incident);
+      const state = await loadState();
+      const incidents = state.incidents;
+      incidents.unshift(incident);
       
-      if (detectedIncidents.length > 100) {
-        detectedIncidents = detectedIncidents.slice(0, 100);
+      if (incidents.length > 100) {
+        incidents.splice(100);
       }
       
-      chrome.storage.local.set({ incidents: detectedIncidents });
+      await saveIncidents(incidents);
       
       showNotification(incident);
       
@@ -160,6 +181,10 @@ async function analyzeText(text, context, tab) {
     console.error('Error analyzing text:', error);
   }
 }
+
+chrome.notifications.onClicked.addListener((notificationId) => {
+  chrome.action.openPopup();
+});
 
 function showNotification(incident) {
   const severityEmoji = {
@@ -176,36 +201,35 @@ function showNotification(incident) {
     priority: incident.analysis.severity === 'high' ? 2 : 1,
     requireInteraction: incident.analysis.severity === 'high'
   });
-  
-  chrome.notifications.onClicked.addListener((notificationId) => {
-    if (notificationId === incident.id) {
-      chrome.action.openPopup();
-    }
-  });
 }
 
-function confirmIncident(incidentId, confirmed) {
-  const incident = detectedIncidents.find(i => i.id === incidentId);
+async function confirmIncident(incidentId, confirmed) {
+  const state = await loadState();
+  const incident = state.incidents.find(i => i.id === incidentId);
+  
   if (incident) {
     incident.confirmed = confirmed;
     incident.confirmedAt = new Date().toISOString();
-    chrome.storage.local.set({ incidents: detectedIncidents });
+    await saveIncidents(state.incidents);
   }
 }
 
-function deleteIncident(incidentId) {
-  detectedIncidents = detectedIncidents.filter(i => i.id !== incidentId);
-  chrome.storage.local.set({ incidents: detectedIncidents });
+async function deleteIncident(incidentId) {
+  const state = await loadState();
+  const incidents = state.incidents.filter(i => i.id !== incidentId);
+  await saveIncidents(incidents);
 }
 
-function captureScreenshot(incidentId, sendResponse) {
-  const incident = detectedIncidents.find(i => i.id === incidentId);
+async function captureScreenshot(incidentId, sendResponse) {
+  const state = await loadState();
+  const incident = state.incidents.find(i => i.id === incidentId);
+  
   if (!incident || !incident.tabId) {
     sendResponse({ success: false });
     return;
   }
   
-  chrome.tabs.captureVisibleTab(null, { format: 'png' }, (dataUrl) => {
+  chrome.tabs.captureVisibleTab(null, { format: 'png' }, async (dataUrl) => {
     if (chrome.runtime.lastError) {
       console.error('Screenshot error:', chrome.runtime.lastError);
       sendResponse({ success: false });
@@ -213,15 +237,7 @@ function captureScreenshot(incidentId, sendResponse) {
     }
     
     incident.screenshot = dataUrl;
-    chrome.storage.local.set({ incidents: detectedIncidents }, () => {
-      sendResponse({ success: true, screenshot: dataUrl });
-    });
+    await saveIncidents(state.incidents);
+    sendResponse({ success: true, screenshot: dataUrl });
   });
 }
-
-chrome.storage.local.get(['apiKey'], (result) => {
-  if (result.apiKey) {
-    apiKey = result.apiKey;
-    console.log('API key loaded');
-  }
-});
